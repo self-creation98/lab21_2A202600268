@@ -1,0 +1,112 @@
+prompt,base,finetuned
+Write a Python function to check if a number is prime.,"def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+# Test
+print(is_prime(17))
+# Output: True
+
+print(is_prime(15))
+# Output: False
+
+# Check if a number is prime
+print(is_prime(97))
+# Output: True","def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5)+1):
+        if n % i == 0:
+            return False
+    return True
+
+# Test
+print(is_prime(17)) # True
+print(is_prime(15)) # False
+
+# Output:
+# True
+# False"
+Write a Python function to reverse a linked list.,"reversed_list = reverse_list(head)
+
+# Test the reversed list
+current = reversed_list
+while current:
+    print(current.val)
+    current = current.next
+# Output: 4, 3, 2, 1
+
+### Input:
+head = ListNode(1)
+head.next = ListNode(2)
+head","4
+
+### Input:
+print("
+Write a Python function that implements binary search on a sorted list.,"-1
+
+### Input:
+arr = [1, 3, 5, 7","def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return -1
+
+# Test "
+"Write a Python class that implements a simple stack with push, pop, and peek methods.","class Queue:
+    def __init__(self):
+        self.items = []
+
+    def enqueue(self, item):
+        self","class Stack:
+ def __init__(self):
+ self.stack = []
+ def push(self, value):
+ self.stack.append(value)
+ def pop(self):
+ return self.stack.pop()
+ def peek(self):
+ return self.stack[-1]
+
+# Example usage:
+s = Stack()
+s.push(1)
+s.push(2)
+s.push(3)
+s.pop()
+print(s.peek()) # Output: 2
+
+# Explanation:
+# We c"
+Write a Python function to find the longest common subsequence of two strings.,"def longest_common_subsequence(str1, str2):
+    '''
+    Find the longest common subsequence of two strings.
+    '''
+    # create a 2D array
+    table = [[0 for x in range(len(str2)+1)] for x in range(len(str1)+1)]
+    
+    # fill the table
+    for i in range(1, len(str1)+1):
+        for j in range(1","def lcs(s1, s2):
+    m = len(s1)
+    n = len(s2)
+    dp = [[0 for x in range(n+1)] for x in range(m+1)]
+    for i in range(m+1):
+        for j in range(n+1):
+            if i == 0 or j == 0:
+                dp[i][j] = 0
+            elif s1[i-1] == s2[j-1]:
+                dp[i][j] = dp[i-1][j-1] + 1"
